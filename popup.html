@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Midnight</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0d0d0f;
+      --surface: #161618;
+      --surface2: #1e1e21;
+      --surface3: #24242a;
+      --border: #2a2a2e;
+      --accent: #7c6fff;
+      --accent2: #22d3ee;
+      --text: #f0f0f4;
+      --muted: #a2a2ad;
+      --success: #4ade80;
+      --warning: #facc15;
+      --radius: 10px;
+    }
+
+    body {
+      width: 360px;
+      background:
+        radial-gradient(circle at top left, rgba(124, 111, 255, 0.22), transparent 34%),
+        radial-gradient(circle at top right, rgba(34, 211, 238, 0.16), transparent 30%),
+        var(--bg);
+      color: var(--text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 13px;
+      overflow: hidden;
+    }
+
+    /* Header */
+    .header {
+      padding: 18px 20px 14px;
+      background: rgba(22, 22, 24, 0.9);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      backdrop-filter: blur(18px);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-icon {
+      width: 32px;
+      height: 32px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+    }
+
+    .logo-text {
+      font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: 0;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .site-badge {
+      font-size: 10px;
+      color: var(--muted);
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      padding: 3px 8px;
+      border-radius: 999px;
+      max-width: 120px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .impact-strip {
+      margin: 0 20px 14px;
+      padding: 11px 12px;
+      background: linear-gradient(135deg, rgba(124, 111, 255, 0.2), rgba(34, 211, 238, 0.12));
+      border: 1px solid rgba(124, 111, 255, 0.35);
+      border-radius: 8px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .impact-title {
+      font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+      font-size: 12px;
+      font-weight: 750;
+      color: #ffffff;
+    }
+
+    .impact-copy {
+      font-size: 10px;
+      color: #c9d2e4;
+      margin-top: 3px;
+      line-height: 1.35;
+    }
+
+    .impact-pill {
+      padding: 4px 7px;
+      border-radius: 999px;
+      background: rgba(74, 222, 128, 0.12);
+      color: var(--success);
+      border: 1px solid rgba(74, 222, 128, 0.35);
+      font-size: 10px;
+      white-space: nowrap;
+    }
+
+    /* Main toggle section */
+    .main-toggle {
+      padding: 16px 20px;
+      background: rgba(22, 22, 24, 0.88);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .toggle-label {
+      font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+      font-weight: 760;
+      font-size: 14px;
+      color: var(--text);
+    }
+
+    .toggle-sub {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 1px;
+    }
+
+    /* Big toggle switch */
+    .switch {
+      position: relative;
+      width: 52px;
+      height: 28px;
+      flex-shrink: 0;
+    }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider {
+      position: absolute;
+      inset: 0;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .slider::before {
+      content: '';
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      left: 3px;
+      top: 3px;
+      background: var(--muted);
+      border-radius: 50%;
+      transition: all 0.25s ease;
+    }
+    input:checked + .slider {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      border-color: var(--accent);
+    }
+    input:checked + .slider::before {
+      transform: translateX(24px);
+      background: #fff;
+    }
+
+    /* Scope tabs */
+    .scope-tabs {
+      display: flex;
+      gap: 6px;
+    }
+    .scope-tab {
+      flex: 1;
+      padding: 7px 6px;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 11px;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s;
+    }
+    .scope-tab:hover { border-color: var(--accent); color: var(--text); }
+    .scope-tab.active {
+      background: linear-gradient(135deg, rgba(124, 111, 255, 0.95), rgba(34, 211, 238, 0.78));
+      border-color: rgba(255, 255, 255, 0.2);
+      color: #fff;
+    }
+
+    /* Mode selector */
+    .section {
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-title {
+      font-size: 10px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .mode-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 6px;
+    }
+
+    .mode-btn {
+      padding: 8px 4px;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 10px;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+    .mode-btn .icon { font-size: 18px; }
+    .mode-btn:hover { border-color: var(--accent); color: var(--text); }
+    .mode-btn.active {
+      border-color: rgba(34, 211, 238, 0.62);
+      background: linear-gradient(180deg, rgba(124, 111, 255, 0.18), rgba(34, 211, 238, 0.1));
+      color: #dff9ff;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+    }
+
+    .preset-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 13px;
+    }
+
+    .preset-btn {
+      padding: 7px 6px;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 10px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .preset-btn:hover {
+      border-color: var(--accent2);
+      background: var(--surface3);
+    }
+
+    /* Sliders */
+    .slider-group { display: flex; flex-direction: column; gap: 10px; }
+
+    .slider-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .slider-name {
+      width: 70px;
+      font-size: 11px;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    .slider-track {
+      flex: 1;
+      -webkit-appearance: none;
+      appearance: none;
+      height: 4px;
+      background: var(--surface2);
+      border-radius: 2px;
+      outline: none;
+      cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, 0.04);
+    }
+    .slider-track::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      cursor: pointer;
+      box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.15);
+      transition: box-shadow 0.15s;
+    }
+    .slider-track:hover::-webkit-slider-thumb {
+      box-shadow: 0 0 0 5px rgba(34, 211, 238, 0.22);
+    }
+
+    .slider-val {
+      width: 34px;
+      text-align: right;
+      font-size: 11px;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Footer */
+    .footer {
+      padding: 12px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(13, 13, 15, 0.78);
+    }
+
+    .reset-btn {
+      font-family: inherit;
+      font-size: 11px;
+      color: var(--muted);
+      background: none;
+      border: 1px solid var(--border);
+      padding: 5px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .reset-btn:hover { color: var(--text); border-color: var(--muted); }
+
+    .status {
+      font-size: 11px;
+      color: var(--success);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .status.show { opacity: 1; }
+
+    /* Disabled overlay */
+    .controls-wrap {
+      transition: opacity 0.2s;
+    }
+    .controls-wrap.disabled {
+      opacity: 0.68;
+      pointer-events: none;
+      filter: grayscale(0.18);
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+  </style>
+</head>
+<body>
+
+<div class="header">
+  <div class="logo">
+    <div class="logo-icon">🌙</div>
+    <span class="logo-text">Midnight</span>
+  </div>
+  <div class="site-badge" id="siteHost">loading...</div>
+</div>
+
+<div class="main-toggle">
+  <div class="impact-strip">
+    <div>
+      <div class="impact-title">Readable dark mode</div>
+      <div class="impact-copy">Stronger text contrast with balanced media dimming.</div>
+    </div>
+    <span class="impact-pill">Smart</span>
+  </div>
+  <div class="toggle-row">
+    <div>
+      <div class="toggle-label">Dark Mode</div>
+      <div class="toggle-sub" id="toggleSub">Off for this site</div>
+    </div>
+    <label class="switch">
+      <input type="checkbox" id="mainToggle" />
+      <span class="slider"></span>
+    </label>
+  </div>
+  <div class="scope-tabs">
+    <button class="scope-tab active" data-scope="site">This site</button>
+    <button class="scope-tab" data-scope="global">All sites</button>
+  </div>
+</div>
+
+<div class="controls-wrap disabled" id="controlsWrap">
+
+  <div class="section">
+    <div class="section-title"><span>Mode</span></div>
+    <div class="mode-grid">
+      <button class="mode-btn active" data-mode="smart">
+        <span class="icon">✦</span>Smart
+      </button>
+      <button class="mode-btn" data-mode="invert">
+        <span class="icon">◑</span>Invert
+      </button>
+      <button class="mode-btn" data-mode="dim">
+        <span class="icon">◐</span>Dim
+      </button>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title"><span>Presets</span></div>
+    <div class="preset-row">
+      <button class="preset-btn" data-preset="comfort">Comfort</button>
+      <button class="preset-btn" data-preset="focus">Focus</button>
+      <button class="preset-btn" data-preset="oled">OLED</button>
+    </div>
+    <div class="section-title"><span>Adjustments</span></div>
+    <div class="slider-group">
+      <div class="slider-row">
+        <span class="slider-name">Brightness</span>
+        <input type="range" class="slider-track" id="brightness" min="50" max="150" value="100" />
+        <span class="slider-val" id="brightnessVal">100%</span>
+      </div>
+      <div class="slider-row">
+        <span class="slider-name">Contrast</span>
+        <input type="range" class="slider-track" id="contrast" min="50" max="150" value="100" />
+        <span class="slider-val" id="contrastVal">100%</span>
+      </div>
+      <div class="slider-row">
+        <span class="slider-name">Sepia</span>
+        <input type="range" class="slider-track" id="sepia" min="0" max="100" value="0" />
+        <span class="slider-val" id="sepiaVal">0%</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  <button class="reset-btn" id="resetBtn">↺ Reset</button>
+  <span class="status" id="status">Saved ✓</span>
+</div>
+
+<script src="popup.js"></script>
+</body>
+</html>
